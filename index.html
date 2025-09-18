@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download Time Calculator with History</title>
+    <title>Download Time Calculator by Rao Jatin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-color);
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2-H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
             color: var(--text-color);
             line-height: 1.6;
             padding: 20px;
@@ -38,6 +38,31 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            flex-direction: column; /* Added for footer alignment */
+        }
+
+        #historyBtn {
+            position: fixed; /* इसे 'fixed' करें ताकि यह अपनी जगह पर रहे */
+            top: 25px;       /* ऊपर से दूरी */
+            right: 25px;      /* दाएं से दूरी */
+            z-index: 1000;   /* यह सुनिश्चित करता है कि बटन सबसे ऊपर रहे */
+            background-color: var(--card-bg-color); /* एक बैकग्राउंड कलर दें */
+            border: 1px solid var(--border-color); /* बॉर्डर दें */
+            color: var(--secondary-text-color);
+            cursor: pointer;
+            width: 50px;      /* चौड़ाई सेट करें */
+            height: 50px;     /* ऊंचाई सेट करें */
+            border-radius: 50%; /* इसे गोल बनाने के लिए */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow); /* छाया डालें */
+            transition: transform 0.2s ease;
+        }
+
+        #historyBtn:hover {
+            color: var(--text-color);
+            transform: scale(1.1); /* थोड़ा बड़ा करने का इफेक्ट */
         }
 
         .container {
@@ -61,10 +86,6 @@
         header {
             text-align: center;
             margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
         }
 
         header h1 {
@@ -72,22 +93,7 @@
             font-weight: 700;
             margin: 0;
         }
-
-        #historyBtn {
-    position: absolute;
-    top: 0; /* <-- यह लाइन जोड़ें */
-    right: 39;
-    background: none;
-    border: none;
-    color: var(--secondary-text-color);
-    cursor: pointer;
-    padding: 39px;
-}
-
-        #historyBtn:hover {
-            color: var(--text-color);
-        }
-
+        
         fieldset { border: none; margin-bottom: 20px; }
         legend { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; }
 
@@ -213,6 +219,22 @@
         .history-item .details { text-align: left; font-size: 0.85rem; }
         .history-item .timestamp { font-size: 0.75rem; color: var(--secondary-text-color); margin-top: 10px; }
 
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--secondary-text-color);
+        }
+        footer a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 520px) {
             .breakdown-grid { grid-template-columns: repeat(2, 1fr); gap: 25px; }
             header h1 { font-size: 1.5rem; }
@@ -222,12 +244,13 @@
 </head>
 <body>
 
+    <button id="historyBtn" title="View History">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </button>
+    
     <div class="container">
         <header>
             <h1>Download Time Calculator</h1>
-            <button id="historyBtn" title="View History">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </button>
         </header>
 
         <form id="calculatorForm">
@@ -271,6 +294,10 @@
         </div>
     </div>
 
+    <footer>
+        <p>A tool By <a href="https://raojatin.xo.je/" target="_blank" rel="noopener noreferrer"><strong>Rao Jatin</strong></a></p>
+    </footer>
+
     <div id="historyModal">
         <div class="history-content">
             <div class="history-header">
@@ -287,7 +314,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // DOM Elements
+             // DOM Elements
             const form = document.getElementById('calculatorForm');
             const resultsDiv = document.getElementById('results');
             const errorMessage = document.getElementById('errorMessage');
@@ -299,11 +326,9 @@
             const historyList = document.getElementById('historyList');
             const downloadBtn = document.getElementById('downloadBtn');
 
-            // Calculation Constants
             const BYTES = { KB: 1024, MB: 1024 ** 2, GB: 1024 ** 3 };
             let lastCalculation = {};
 
-            // --- Core Functions ---
             const calculateTime = (e) => {
                 e.preventDefault();
                 errorMessage.style.display = 'none';
@@ -316,11 +341,12 @@
                     speedTime: parseFloat(document.getElementById('speedTime').value),
                     speedTimeUnit: document.getElementById('speedTimeUnit').value
                 };
-
-                if (Object.values(inputs).some(v => v === null || isNaN(v))) {
+                
+                if (isNaN(inputs.fileSize) || isNaN(inputs.speedData) || isNaN(inputs.speedTime)) {
                     showError('Please fill in all fields with valid numbers.');
                     return;
                 }
+
                 if (inputs.speedTime <= 0) {
                     showError('Time for speed must be greater than zero.');
                     return;
@@ -386,7 +412,6 @@
                 document.getElementById('speedTime').value = '1';
             };
 
-            // --- History Management ---
             const getHistory = () => JSON.parse(localStorage.getItem('downloadHistory')) || [];
 
             const saveCalculation = (inputs, result) => {
@@ -397,8 +422,8 @@
                     result,
                     timestamp: new Date().toLocaleString()
                 };
-                history.unshift(newRecord); // Add to the beginning
-                if (history.length > 20) history.pop(); // Keep history size manageable
+                history.unshift(newRecord);
+                if (history.length > 20) history.pop();
                 localStorage.setItem('downloadHistory', JSON.stringify(history));
             };
             
@@ -428,38 +453,24 @@
                 }
             };
 
-             // --- Download Functionality ---
             const downloadResult = () => {
                 const { inputs, result } = lastCalculation;
                 if (!inputs) return;
 
                 const resultHTML = `
-                    <!DOCTYPE html>
-                    <html lang="en">
-                    <head>
-                        <meta charset="UTF-8">
-                        <title>Download Calculation</title>
-                        <style>
-                            body { font-family: sans-serif; background-color: #f4f7f9; color: #333; padding: 20px; }
-                            .card { background: #fff; border-radius: 8px; padding: 25px; max-width: 500px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-                            h1 { color: #3498db; }
-                            p { line-height: 1.6; }
-                            strong { color: #2c3e50; }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="card">
-                            <h1>Download Calculation Result</h1>
-                            <p><strong>File Size:</strong> ${inputs.fileSize} ${inputs.fileUnit}</p>
-                            <p><strong>Download Speed:</strong> ${inputs.speedData} ${inputs.speedDataUnit} per ${inputs.speedTime} ${inputs.speedTimeUnit}</p>
-                            <hr>
-                            <h2>Estimated Time:</h2>
-                            <p>${result.days} Days, ${result.hours} Hours, ${result.minutes} Minutes, ${result.seconds} Seconds</p>
-                            <p><strong>Total (HH:MM:SS):</strong> ${result.hhmmss}</p>
-                        </div>
-                    </body>
-                    </html>
-                `;
+                    <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Download Calculation</title>
+                    <style>
+                        body { font-family: sans-serif; background-color: #17202a; color: #eaf2f8; padding: 20px; }
+                        .card { background: #29394b; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 25px; max-width: 500px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+                        h1 { color: #3498db; } p { line-height: 1.6; } strong { color: #fff; }
+                    </style></head><body><div class="card">
+                        <h1>Download Calculation Result</h1>
+                        <p><strong>File Size:</strong> ${inputs.fileSize} ${inputs.fileUnit}</p>
+                        <p><strong>Download Speed:</strong> ${inputs.speedData} ${inputs.speedDataUnit} per ${inputs.speedTime} ${inputs.speedTimeUnit}</p><hr>
+                        <h2>Estimated Time:</h2>
+                        <p>${result.days} Days, ${result.hours} Hours, ${result.minutes} Minutes, ${result.seconds} Seconds</p>
+                        <p><strong>Total (HH:MM:SS):</strong> ${result.hhmmss}</p>
+                    </div></body></html>`;
                 const blob = new Blob([resultHTML], { type: 'text/html' });
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
@@ -469,7 +480,6 @@
                 document.body.removeChild(a);
             };
 
-            // --- Event Listeners ---
             form.addEventListener('submit', calculateTime);
             resetBtn.addEventListener('click', resetForm);
             historyBtn.addEventListener('click', () => {
@@ -479,13 +489,9 @@
             closeHistoryBtn.addEventListener('click', () => historyModal.classList.remove('visible'));
             clearHistoryBtn.addEventListener('click', clearHistory);
             downloadBtn.addEventListener('click', downloadResult);
-            // Close modal if clicking outside the content
             historyModal.addEventListener('click', (e) => {
-                if (e.target === historyModal) {
-                    historyModal.classList.remove('visible');
-                }
+                if (e.target === historyModal) historyModal.classList.remove('visible');
             });
-
         });
     </script>
 </body>
